@@ -1,0 +1,39 @@
+<header class="app-header">
+  <div class="container flex justify-between items-center">
+    <h1 class="text-xl font-bold">
+      <div class="logo-container">
+        <a routerLink="/home" class="logo-link">
+          <img [src]="logoUrl" alt="Logo" class="app-logo">
+          <span class="brand-text">Cinefy</span>
+        </a>
+        <!-- Admin only logo change -->
+        <label *ngIf="isAdmin()" class="logo-edit-badge" title="Change App Logo">
+          ✎
+          <input type="file" (change)="onLogoSelected($event)" style="display: none;" accept="image/*">
+        </label>
+      </div>
+    </h1>
+
+    <nav class="flex gap-1 items-center flex-nowrap nav-container">
+      <a [routerLink]="isLoggedIn() ? '/home' : '/'" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+        class="nav-link">Home</a>
+
+      <ng-container *ngIf="isLoggedIn()">
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link">My Profile</a>
+
+        <!-- Admin Links -->
+        <ng-container *ngIf="isAdmin()">
+          <a routerLink="/admin/movies" routerLinkActive="active" class="nav-link manage-link">Manage Movies</a>
+          <a routerLink="/admin/users" routerLinkActive="active" class="nav-link manage-link">Manage Users</a>
+        </ng-container>
+
+        <button (click)="logout()" class="nav-link logout-btn">Logout</button>
+      </ng-container>
+
+      <ng-container *ngIf="!isLoggedIn()">
+        <a routerLink="/login" routerLinkActive="active" class="nav-link">Sign in</a>
+        <a routerLink="/register" routerLinkActive="active" class="nav-link">Sign up</a>
+      </ng-container>
+    </nav>
+  </div>
+</header>

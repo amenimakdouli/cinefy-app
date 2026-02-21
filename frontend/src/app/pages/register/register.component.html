@@ -1,0 +1,47 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Sign Up</h2>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="input-group">
+        <input type="text" id="firstName" formControlName="firstName" placeholder="First Name">
+        <div *ngIf="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid" class="error-text">
+          Prénom requis (min. 2 caractères).
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="lastName" formControlName="lastName" placeholder="Last Name">
+        <div *ngIf="registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid" class="error-text">
+          Nom requis (min. 2 caractères).
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="email" formControlName="email" placeholder="Email Address">
+        <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="error-text">
+          Veuillez entrer un email valide.
+        </div>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="password" formControlName="password" placeholder="Password">
+        <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="error-text">
+          Mot de passe requis (min. 6 caractères).
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="registerForm.invalid || successMessage">Sign Up</button>
+    </form>
+
+    <div *ngIf="successMessage" class="feedback-message success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="feedback-message error">{{ errorMessage }}</div>
+
+    <div class="auth-footer">
+      <p>Already have an account? <a routerLink="/login">Sign in now</a>.</p>
+    </div>
+  </div>
+</div>

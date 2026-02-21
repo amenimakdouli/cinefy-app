@@ -1,0 +1,41 @@
+<div class="movie-card" (click)="onWatch($event)">
+  <!-- Badge Premium (Refined) -->
+  <div *ngIf="movie.isPremium" class="badge-premium">PREMIUM</div>
+
+  <!-- Rating Badge (New for Clarity) -->
+  <div class="movie-rating">
+    <span style="font-size: 1.1rem;">⭐</span>
+    <span>{{ movie.popularity | number:'1.0-1' }}</span>
+  </div>
+
+  <!-- Poster Image -->
+  <img [src]="getFullImagePath(movie.poster_path)" alt="{{ movie.title }}" class="movie-poster">
+
+  <!-- Info Overlay (Revealed on Hover) -->
+  <div class="movie-info">
+    <h3 class="movie-title">{{ movie.title }}</h3>
+    <div class="flex justify-between items-center mt-2" style="font-size: 0.85rem; color: #fff; font-weight: 600;">
+      <span>{{ movie.release_date | date:'yyyy' }}</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-2 mt-3">
+      <button (click)="(movie.isPremium && !isAdmin && !isUserPremium) ? onSubscribe($event) : onWatch($event)"
+        class="btn-primary" style="padding: 10px; font-size: 0.85rem; width: 100%;">
+        {{ (movie.isPremium && !isAdmin && !isUserPremium) ? 'Subscribe' : 'Play' }}
+      </button>
+    </div>
+
+    <!-- Admin Actions (Only show if Admin) -->
+    <div *ngIf="isAdmin" class="flex gap-2 mt-2 pt-2" style="border-top: 1px solid rgba(255,255,255,0.1);">
+      <button (click)="onEdit($event)" class="btn-admin w-full">Edit</button>
+      <button (click)="onDelete($event)" class="btn-admin w-full" style="border-color: red; color: red;">X</button>
+    </div>
+  </div>
+
+  <!-- Locked Overlay for Premium (Strict) -->
+  <div *ngIf="!isAdmin && !isUserPremium && movie.isPremium" class="movie-overlay" style="background: rgba(0,0,0,0.6);"
+    (click)="onSubscribe($event)">
+    <div class="lock-icon">🔒</div>
+  </div>
+</div>

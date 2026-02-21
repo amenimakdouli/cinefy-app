@@ -1,0 +1,32 @@
+/*
+ * Styles pour le composant racine de l'application (AppComponent).
+ * Ces styles s'appliqueront au conteneur principal qui englobe
+ * le <router-outlet>.
+ */
+
+/*
+ * :host est un sélecteur spécial en Angular qui cible l'élément
+ * hôte du composant, dans ce cas, la balise <app-root>.
+ */
+:host {
+  /* On s'assure que le composant racine prend au moins toute la hauteur de la fenêtre */
+  display: block;
+  min-height: 100vh;
+  
+  /* On peut définir ici une couleur de fond globale pour toute l'application si on le souhaite */
+  /* background-color: #f7f7f7; */
+}
+
+/* 
+ * On peut aussi définir un style pour un conteneur principal si on en a un
+ * dans app.component.html.
+ * Par exemple, si notre app.component.html ressemblait à :
+ * <div class="main-container">
+ *   <router-outlet></router-outlet>
+ * </div>
+ */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

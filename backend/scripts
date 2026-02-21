@@ -1,0 +1,17 @@
+from app import app, db
+from sqlalchemy import text
+
+def fix():
+    with app.app_context():
+        print("Checking database...")
+        try:
+            # PostgreSQL requires double quotes for the reserved word 'user'
+            db.session.execute(text('ALTER TABLE "user" ADD COLUMN IF NOT EXISTS is_premium BOOLEAN DEFAULT FALSE'))
+            db.session.commit()
+            print("Successfully added is_premium column to user table.")
+        except Exception as e:
+            print(f"Error: {e}")
+            db.session.rollback()
+
+if __name__ == "__main__":
+    fix()

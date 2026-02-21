@@ -1,0 +1,11 @@
+     id                                 title                                      genres
+0  2001                        Emily in paris                                         NaN
+1  2000                                  Cujo                            Horror, Thriller
+2  1999                        Needful Things                               Drama, Horror
+3  1998                     Maximum Overdrive      Action, Drama, Horror, Science Fiction
+4  1997                         The Dead Zone  Drama, Science Fiction, Thriller, TV Movie
+5  1996                  Nineteen Eighty-Four             Drama, Romance, Science Fiction
+6  1995                 The Lord of the Rings        Fantasy, Drama, Animation, Adventure
+7  1994  Indiana Jones and the Temple of Doom                           Adventure, Action
+8  1993                         The Outsiders                                Crime, Drama
+9  1992                       Graveyard Shift                                      Horror

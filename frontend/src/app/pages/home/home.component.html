@@ -1,0 +1,144 @@
+<main class="main-content">
+
+  <!-- SEARCH OVERLAY (Modern Cinefy Style) -->
+  <div class="search-netflix-wrapper">
+    <div class="flex justify-between items-center">
+      <div class="search-highlight-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Titles, genres..." [(ngModel)]="movieTitle"
+          (keyup.enter)="fetchRecommendations()" class="search-n-input">
+      </div>
+
+      <div *ngIf="searchedMovie || recommendations.length > 0" class="flex gap-4 items-center">
+        <span class="text-dim text-sm">Showing results for "{{ lastSearchedTitle }}"</span>
+        <button (click)="clearSearch()" class="text-white hover:text-red-500 transition-colors">✕ Clear</button>
+      </div>
+
+      <!-- Recommendation Mode Selector -->
+      <div class="flex gap-2">
+        <button (click)="setRecommendationMode('genre')" [class.active]="recommendationMode === 'genre'"
+          class="btn-mode">
+          Genre
+        </button>
+        <button (click)="setRecommendationMode('description')" [class.active]="recommendationMode === 'description'"
+          class="btn-mode">
+          Story
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION (Cinematic) -->
+  <section *ngIf="heroMovie && !searchedMovie" class="hero-wrapper">
+    <div class="hero-background" [style.background-image]="'url(' + getFullImagePath(heroMovie.poster_path) + ')'">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">{{ heroMovie.title }}</h1>
+      <p class="hero-info">{{ heroMovie.overview | slice:0:180 }}...</p>
+      <div class="hero-btns">
+        <button (click)="onHeroPlay()" class="btn-primary">
+          <span>▶</span> {{ (heroMovie.isPremium && !isUserPremium) ? 'Upgrade' : 'Play' }}
+        </button>
+        <button class="btn-secondary">
+          <span>ⓘ</span> More Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH RESULTS ROW -->
+  <div *ngIf="searchedMovie" class="movie-row-container" style="margin-top: 2vw;">
+    <h2 class="row-title">Because you searched for "{{ lastSearchedTitle }}"</h2>
+    <div class="flex gap-8 items-start bg-surface p-8 rounded-lg border border-white/10">
+      <div style="width: 200px; flex-shrink: 0;">
+        <app-movie-card [movie]="searchedMovie"></app-movie-card>
+      </div>
+      <div class="flex-1">
+        <h2 class="text-4xl font-bold mb-4">{{ searchedMovie.title }}</h2>
+        <p class="text-dim text-lg mb-6">{{ searchedMovie.overview }}</p>
+        <div class="flex gap-4">
+          <span class="badge-premium" *ngIf="searchedMovie.isPremium"
+            style="position: static; font-size: 1rem; padding: 5px 15px;">PREMIUM</span>
+          <span class="text-dim">{{ searchedMovie.release_date }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations related to search -->
+    <div *ngIf="recommendations.length > 0" class="mt-8">
+      <h3 class="row-title">Related Recommendations</h3>
+      <div class="scroll-row">
+        <div *ngFor="let movie of recommendations" class="scroll-item">
+          <app-movie-card [movie]="movie"></app-movie-card>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ROWS -->
+  <div *ngIf="!searchedMovie">
+
+    <!-- TRENDING ROW -->
+    <div class="movie-row-container" *ngIf="trendingMovies.length > 0">
+      <h2 class="row-title">Trending Now</h2>
+      <div class="scroll-row">
+        <div *ngFor="let movie of trendingMovies" class="scroll-item">
+          <app-movie-card [movie]="movie"></app-movie-card>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- CATEGORY ROWS -->
+    <div *ngFor="let cat of categoryNames; let i = index">
+      <div class="movie-row-container">
+        <h2 class="row-title">{{ cat }}</h2>
+        <div class="scroll-row">
+          <div *ngFor="let movie of categories[cat]" class="scroll-item">
+            <app-movie-card [movie]="movie"></app-movie-card>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERMEDIATE CTA FOR NON-PREMIUM -->
+      <div *ngIf="!isUserPremium && i === 1" class="cta-banner">
+        <h2 class="cta-title">Ready to watch in 4K?</h2>
+        <p class="cta-text">Join Cinefy Premium today and unlock hundreds of exclusive blockbuster hits.</p>
+        <button routerLink="/subscription" class="btn-primary" style="padding: 1vw 3vw; font-size: 1.2vw;">JOIN
+          NOW</button>
+      </div>
+    </div>
+
+    <!-- FINAL JOIN SECTION -->
+    <section class="reasons-section">
+      <h2 class="reasons-title">More reasons to join Cinefy</h2>
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <div class="reason-icon">📺</div>
+          <h3 class="reason-header">Enjoy on your TV</h3>
+          <p class="reason-text">Watch on Smart TVs, PlayStation, Xbox, Chromecast, and more.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon">📱</div>
+          <h3 class="reason-header">Watch everywhere</h3>
+          <p class="reason-text">Stream unlimited movies and TV shows on your phone, tablet, and laptop.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-icon">📥</div>
+          <h3 class="reason-header">Watch Offline</h3>
+          <p class="reason-text">Save your favorites easily and always have something to watch.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ERROR MESSAGE OVERLAY -->
+  <div *ngIf="errorMessage" class="container" style="margin-top: 2vw;">
+    <div class="p-6 rounded-lg bg-red-500/10 border border-red-500/20 text-red-500 flex justify-between items-center">
+      <span>{{ errorMessage }}</span>
+      <button (click)="clearSearch()" class="font-bold">✕</button>
+    </div>
+  </div>
+
+</main>

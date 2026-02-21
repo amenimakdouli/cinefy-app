@@ -1,0 +1,96 @@
+<div class="landing-container">
+    <!-- BACKGROUND IMAGE -->
+    <div class="poster-grid-bg"></div>
+    <div class="overlay-gradient"></div>
+
+    <!-- HERO CONTENT -->
+    <div class="hero-center-content">
+        <h1 class="main-headline">Unlimited movies, TV shows, and more</h1>
+        <div class="cta-form">
+            <p class="cta-invite">Ready to watch? Choose an action to start or resume your membership.</p>
+            <div class="flex justify-center">
+                <button routerLink="/register" class="btn-primary lg" style="min-width: 250px;">JOIN NOW</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- REASONS SECTION -->
+<section class="reasons-section">
+    <div class="container">
+        <h2 class="reasons-title">More reasons to join Cinefy</h2>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <div class="reason-icon">📺</div>
+                <h3 class="reason-header">Enjoy on your TV</h3>
+                <p class="reason-text">Watch on Smart TVs, PlayStation, Xbox, Chromecast, and more.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-icon">📱</div>
+                <h3 class="reason-header">Watch everywhere</h3>
+                <p class="reason-text">Stream unlimited movies and TV shows on your phone, tablet, and laptop.</p>
+            </div>
+            <div class="reason-card">
+                <div class="reason-icon">📥</div>
+                <h3 class="reason-header">Watch Offline</h3>
+                <p class="reason-text">Save your favorites easily and always have something to watch.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+    <div class="container">
+        <h2 class="faq-headline">Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div *ngFor="let item of faq; let i = index" class="faq-item" [class.open]="openFaq === i"
+                (click)="toggleFaq(i)">
+                <div class="faq-question">
+                    <span class="question-text">{{ item.q }}</span>
+                    <div class="faq-icon-frame">
+                        <span class="faq-icon">+</span>
+                    </div>
+                </div>
+                <div class="faq-answer" *ngIf="openFaq === i">
+                    <p>{{ item.a }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="landing-footer">
+    <div class="container">
+        <p class="phone">Questions? Call 23 253 077</p>
+        <div class="footer-links">
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Help Center</a></li>
+                <li><a href="#">Account</a></li>
+                <li><a href="#">Media Center</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">Investor Relations</a></li>
+                <li><a href="#">Jobs</a></li>
+                <li><a href="#">Ways to Watch</a></li>
+                <li><a href="#">Terms of Use</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Cookie Preferences</a></li>
+                <li><a href="#">Legal Notices</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="lang-selector">
+            <select
+                style="background: #111; color: #fff; border: 1px solid #333; padding: 10px 20px; border-radius: 50px;">
+                <option>English</option>
+                <option>Français</option>
+            </select>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.9rem; opacity: 0.6;">Cinefy Inc. 2026</p>
+    </div>
+</footer>

@@ -1,0 +1,763 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@1,700&display=swap');
+
+/* --- Cinefy 'Midnight Prism' Master Styles --- */
+:root {
+    /* Colors */
+    --bg-deep: #050511;
+    --bg-surface: #0f0f1b;
+    --primary-accent: #00f2ff;
+    /* Cyan */
+    --secondary-accent: #0077ff;
+    /* Blue */
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+
+    /* Gradients */
+    --gradient-glow: linear-gradient(135deg, #00f2ff 0%, #0077ff 100%);
+    --gradient-dark: linear-gradient(to bottom, transparent 0%, #050511 100%);
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Typography --- */
+h1,
+h2,
+h3,
+h4 {
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: var(--secondary-accent);
+    text-shadow: 0 0 8px var(--secondary-accent);
+}
+
+/* --- Global Modern Buttons --- */
+.btn-primary {
+    background: var(--gradient-glow);
+    color: white;
+    padding: 0.8rem 2.2rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 242, 255, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 242, 255, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 0.8rem 2.2rem;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* LG Versions for Hero/Landing */
+.btn-primary.lg {
+    padding: 1.2rem 3.5rem;
+    font-size: 1.2rem;
+}
+
+.btn-secondary.lg {
+    padding: 1.2rem 3.5rem;
+    font-size: 1.2rem;
+}
+
+/* --- Search Bar Enhanced --- */
+.search-netflix-wrapper {
+    background: linear-gradient(to bottom, rgba(5, 5, 17, 1) 0%, rgba(5, 5, 17, 0.8) 100%);
+    backdrop-filter: blur(25px);
+    padding: 1.5rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid rgba(0, 242, 255, 0.15);
+}
+
+.search-netflix-wrapper>div {
+    transform: translateX(-30px);
+}
+
+.btn-mode {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-mode:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-mode.active {
+    color: var(--primary-accent) !important;
+    background: rgba(0, 242, 255, 0.1);
+    border-color: var(--primary-accent);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.search-highlight-bar {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    border-radius: 16px;
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 20px rgba(0, 242, 255, 0.1);
+}
+
+.search-highlight-bar:focus-within {
+    border-color: var(--primary-accent);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.25);
+    transform: scale(1.03);
+}
+
+.search-icon {
+    font-size: 1.4rem;
+    margin-right: 18px;
+    filter: drop-shadow(0 0 8px var(--primary-accent));
+}
+
+.search-n-input {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 100%;
+    outline: none;
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+/* Hashtag Filter Buttons */
+.btn-hashtag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #888;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+}
+
+.btn-hashtag:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-hashtag.active {
+    background: rgba(0, 119, 255, 0.15);
+    border-color: var(--secondary-accent);
+    color: #00f2ff;
+    box-shadow: 0 0 20px rgba(0, 119, 255, 0.3);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+/* --- High Visibility Badges --- */
+.badge-premium {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    /* Gold */
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 950;
+    padding: 6px 15px;
+    border-radius: 0 50px 50px 0;
+    z-index: 20;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-right: 2px solid #fff;
+}
+
+.movie-rating {
+    position: absolute;
+    bottom: 15px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    color: #ffd700;
+    font-size: 0.9rem;
+    font-weight: 900;
+    padding: 5px 12px;
+    border-radius: 10px;
+    z-index: 20;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.clear-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.clear-btn:hover {
+    background: #ff4d4d;
+    border-color: #ff4d4d;
+    transform: rotate(180deg);
+}
+
+/* --- Movie Rows (Home) --- */
+.movie-row-container {
+    margin: 60px 0;
+    padding: 0 5%;
+}
+
+.row-title {
+    font-size: 1.8rem;
+    color: #fff;
+    font-weight: 800;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--primary-accent);
+    padding-left: 20px;
+}
+
+.scroll-row {
+    display: flex;
+    overflow-x: auto;
+    gap: 25px;
+    padding: 20px 0 40px;
+    scrollbar-width: none;
+}
+
+.scroll-row::-webkit-scrollbar {
+    display: none;
+}
+
+.scroll-item {
+    width: 240px;
+    height: 360px;
+    /* Fixed Uniform Size */
+    flex-shrink: 0;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.scroll-item:hover {
+    transform: translateY(-10px) scale(1.05);
+    z-index: 50;
+}
+
+/* --- Movie Card Internal --- */
+.movie-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--bg-surface);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.movie-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.95) 80%, transparent 100%);
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: 0.4s;
+}
+
+.movie-card:hover .movie-info {
+    transform: translateY(0);
+}
+
+.movie-card:hover .movie-poster {
+    filter: brightness(0.3) blur(2px);
+    transform: scale(1.1);
+}
+
+/* --- Hero Section (Universal) --- */
+.hero-wrapper {
+    position: relative;
+    height: 85vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, var(--bg-deep) 15%, rgba(5, 5, 17, 0.3) 50%, transparent 100%),
+        linear-gradient(to top, var(--bg-deep) 0%, transparent 30%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    padding: 0 5%;
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 25px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Landing Specific (Perfect Centering) --- */
+.landing-container {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.poster-grid-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: url('/assets/netflix-bg.png') center/cover;
+    opacity: 0.4;
+}
+
+.hero-center-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    padding: 2rem;
+}
+
+.main-headline {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 950;
+    margin-bottom: 2rem;
+}
+
+/* --- Reasons Section (Modern Glass) --- */
+.reasons-section {
+    padding: 100px 5%;
+    background: transparent;
+}
+
+.reasons-title {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 60px;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    justify-content: center;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.reason-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 60px 40px;
+    border-radius: 30px;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.reason-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--primary-accent);
+    box-shadow: 0 20px 40px rgba(0, 242, 255, 0.1);
+}
+
+.reason-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 0 10px var(--primary-accent));
+}
+
+.reason-header {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+/* --- FAQ & Footer --- */
+/* --- FAQ & Footer --- */
+.faq-section {
+    padding: 100px 5%;
+    background: #000;
+}
+
+.faq-headline {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 50px;
+    color: #fff;
+    border-left: 6px solid var(--primary-accent);
+    padding-left: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.faq-list {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.faq-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 242, 255, 0.3);
+}
+
+.faq-item.open {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary-accent);
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.1);
+}
+
+.faq-question {
+    padding: 25px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.question-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.faq-icon-frame {
+    width: 45px;
+    height: 45px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.faq-item:hover .faq-icon-frame {
+    border-color: var(--primary-accent);
+    color: var(--primary-accent);
+}
+
+.faq-item.open .faq-icon-frame {
+    background: var(--primary-accent);
+    border-color: var(--primary-accent);
+    color: #000;
+    transform: rotate(45deg);
+    /* Still a plus, but rotated like x conceptually, wait user said "reste plus" */
+}
+
+/* If user wants it to look like + even when open, we avoid rotation or manage it */
+.faq-item.open .faq-icon-frame {
+    transform: none;
+    /* Stick to user request "reste plus" */
+}
+
+.faq-icon {
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.faq-answer {
+    padding: 0 35px 30px;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer Enhanced */
+.landing-footer {
+    padding: 100px 5% 60px;
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.phone {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 40px;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.phone:hover {
+    color: var(--primary-accent);
+    opacity: 1;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: #777;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.lang-selector {
+    margin-top: 40px;
+}
+
+.lang-selector select {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 12px 25px !important;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lang-selector select:hover {
+    border-color: var(--primary-accent) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* --- Auth Pages (Harmony) --- */
+.auth-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/assets/netflix-bg.png') center/cover fixed;
+}
+
+.auth-card {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 60px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.auth-card input {
+    width: 100%;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: #fff;
+    height: 60px;
+    padding: 0 20px;
+    margin-bottom: 20px;
+}
+
+.auth-card input:focus {
+    border-color: var(--primary-accent);
+    outline: none;
+}
+
+.auth-card button[type="submit"] {
+    display: block;
+    margin: 30px auto 0;
+    min-width: 200px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Utilities */
+.flex {
+    display: flex;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-3 {
+    gap: 0.75rem;
+}
+
+.gap-4 {
+    gap: 1rem;
+}
+
+.gap-6 {
+    gap: 1.5rem;
+}
+
+.gap-8 {
+    gap: 2rem;
+}
+
+.flex-nowrap {
+    flex-wrap: nowrap;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.mt-8 {
+    margin-top: 2rem;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.max-w-\[1400px\] {
+    max-width: 1400px;
+}
